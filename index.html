@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Empresas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <button class="menu-toggle" id="menu-open">
+        <i class="fas fa-bars"></i> <span>MENÚ</span>
+    </button>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+    
+            <h3>PANEL DE CONTROL</h3>
+            <button id="menu-close">&times;</button>
+        </div>
+        <div class="sidebar-content">
+            <div class="stat-box">
+                <label>Registros hoy:</label>
+                <span id="admin-count">0</span>
+                <label>Registros en la Nube</label>
+            </div>
+            <div class="from-grid" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+                <label style="color: #44546a; font-size: 0.85rem;">Empresa para Descargar:</label>
+                <select id="select-download" class="custom-sel" style="background-color: #E8E7E6;">
+                    <option value="China Civil"> China Civil</option>
+                    <option value="CWE">CWE</option>
+                    <option value="SINAR">SINAR</option>
+                    <option value="COMPANY">COMPANY</option> 
+                </select>
+            </div>
+            
+            <button id="downloadPDF" class="btn-side"><i class="fas fa-file-pdf"></i> DESCARGAR PDF</button>
+            <button id="downloadExcel" class="btn-side"><i class="fas fa-file-excel"></i> DESCARGAR EXCEL</button>
+            <button id="clearDB" class="btn-side danger"><i class="fas fa-trash"></i> BORRAR TODO (NUBE) ⚠️ </button>
+
+        </div>
+        
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="container">
+        <div class="card">
+            <header class="header-centrado">
+                <img src="APU-SOL.png" alt="Logo" class="logo-img">
+                <h1 class="titulo-principal">REGISTRO DE SALIDAS DEL PERSONAL</h1>
+                <h2 class="subtitulo-empresa" id="empresa-display">SELECCIONE LA EMPRESA POR FAVOR</h2>
+            </header>
+            <div class="from-grid">
+                <label>Seleccionar Empresa:</label>
+        
+                <select id="select-emp" class="custom-sel">
+                    <option value="" disabled selected>*SELECCIONAR EMPRESA*</option>
+                    <option value="China Civil"> China Civil</option>
+                    <option value="CWE">Cwe</option>
+                    <option value="SINAR">Sinar</option>
+                    <option value="COMPANY">Company</option> 
+                </select>
+            </div>
+            <div class="form-body">
+                <div class="input-group">
+                    <label>DNI</label>
+                    <input type="number" id="dni" placeholder="Ingrese DNI">
+                </div>
+                
+                <div class="input-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="nombre" placeholder="Nombre del pasajero">
+                </div>
+
+                <div class="input-group">
+                    <label>Firma</label>
+                    <div class="canvas-container">
+                        <canvas id="canvas"></canvas>
+                    </div>
+                    <button id="clear">Limpiar Firma</button>
+                </div>
+
+                <button id="save" class="btn-save">GUARDAR DATOS</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <script type="module" src="script.js"></script>
+</body>
+</html>
+
+
+
+
